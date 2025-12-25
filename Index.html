@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un regalo para ti</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* ===== CANVAS ESTRELLAS ===== */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* ===== CONTENEDOR ===== */
+.container {
+    padding: 50px 20px;
+    max-width: 850px;
+    margin: auto;
+}
+
+/* ===== TITULO ===== */
+h1 {
+    font-size: 2.7em;
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: translateY(-30px);
+    transition: all 1.5s ease;
+}
+
+h1.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== TARJETAS ===== */
+.card {
+    background: rgba(255,255,255,0.12);
+    border-radius: 22px;
+    padding: 30px;
+    margin-top: 35px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.4s ease;
+}
+
+.card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+p {
+    font-size: 1.12em;
+    line-height: 1.7;
+    opacity: 0.95;
+}
+
+/* ===== CORAZON ===== */
+.heart {
+    font-size: 2.5em;
+    animation: float 3s ease-in-out infinite;
+    margin: 15px 0;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+/* ===== FOOTER ===== */
+footer {
+    margin-top: 50px;
+    font-size: 0.9em;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1.5s ease;
+}
+
+footer.visible {
+    opacity: 0.8;
+    transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="container">
+
+    <h1 class="reveal">Esto es para ti</h1>
+    <div class="heart">💙</div>
+
+        <div class="card reveal">
+        <p>
+            Esta canción me recorda a ti.
+        </p>
+
+        <iframe style="border-radius:12px"
+        src="https://open.spotify.com/embed/track/34gCuhDGsG4bRPIf9bb02f?utm_source=generator"
+        width="100%" height="152"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+
+        <p style="font-size: 0.9em; margin-top: 10px;">
+            Y es de mis favoritas por eso.
+        </p>
+    </div>
+
+    <div class="card reveal">
+        <p>
+            Tal vez no sea muy bueno expresando todo lo que siento en voz alta.
+            A veces las palabras se quedan cortas, o simplemente no salen.
+        </p>
+
+        <p>
+            Pero hay algo que sí sé hacer, algo que me representa,
+            y es crear cosas con código.  
+            Por eso quise que este regalo fuera así: sencillo, pero sincero.
+        </p>
+
+        <p>
+            No importa la distancia ni el momento,
+            quería que supieras que pensé en ti,
+            que te dediqué tiempo,
+            y que este espacio existe solo para ti.
+        </p>
+    </div>
+
+    <div class="card reveal">
+        <p>
+            Eres una persona muy importante para mí.  
+            Más de lo que a veces dejo ver.
+        </p>
+
+        <p>
+            Gracias por estar, por escuchar,
+            por hacer mis días un poco más llevaderos,
+            incluso cuando estamos lejos.
+        </p>
+
+        <p>
+            No sé exactamente cómo definir todo esto,
+            pero sé que tu presencia en mi vida
+            significa más de lo que parece.
+        </p>
+    </div>
+
+
+    <div class="card reveal">
+        <p>
+            Tal vez este no sea un regalo tradicional,
+            pero está hecho con cariño,
+            con tiempo,
+            y con una parte muy personal de mí.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+// ===== ESTRELLAS =====
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+const STAR_COUNT = 120;
+let mouse = { x: null, y: null };
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+for (let i = 0; i < STAR_COUNT; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.5,
+        alpha: Math.random(),
+        speed: Math.random() * 0.3 + 0.1
+    });
+}
+
+window.addEventListener("mousemove", e => {
+    mouse.x = e.x;
+    mouse.y = e.y;
+});
+
+function drawStars() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for (let s of stars) {
+        s.alpha += (Math.random() - 0.5) * 0.05;
+        s.alpha = Math.max(0.3, Math.min(1, s.alpha));
+
+        let dx = mouse.x ? s.x - mouse.x : 0;
+        let dy = mouse.y ? s.y - mouse.y : 0;
+        let dist = Math.sqrt(dx*dx + dy*dy);
+
+        if (dist < 120) {
+            s.x += dx * 0.01;
+            s.y += dy * 0.01;
+        }
+
+        s.y += s.speed;
+        if (s.y > canvas.height) s.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${s.alpha})`;
+        ctx.fill();
+    }
+    requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// ===== SCROLL REVEAL =====
+const reveals = document.querySelectorAll(".reveal");
+
+function revealOnScroll() {
+    reveals.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+            el.classList.add("visible");
+        }
+    });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
+</script>
+
+</body>
+</html>
